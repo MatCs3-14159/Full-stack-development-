@@ -1,0 +1,91 @@
+# ==========================================
+# Full Stack Development - Git Ignore
+# ==========================================
+
+# Environment Variables & Secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Dependencies
+node_modules/
+vendor/
+bower_components/
+
+# Build & Distribution
+dist/
+build/
+out/
+.next/
+.nuxt/
+.cache/
+coverage/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+venv/
+.venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# PHP
+composer.phar
+
+# Database Files
+*.sqlite
+*.sqlite3
+*.db
+*.sqlitedb
+
+# Temporary Files
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
+*.old
+.DS_Store
+
+# IDE & Code Editors
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# macOS
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.directory
+
+# Testing
+.nyc_output/
+test-results/
+
+# Miscellaneous
+*.pid
+*.seed
+*.tgz
