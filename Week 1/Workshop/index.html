@@ -1,0 +1,2101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="EduNest is a learning platform offering academic subjects, books, notes, tutorials and open educational resources.">
+<title>EduNest — Explore. Learn. Grow.</title>
+
+<style>
+/* =========================
+   1. GLOBAL STYLES
+========================= */
+
+:root {
+    --primary: #6554d9;
+    --primary-dark: #4938b8;
+    --secondary: #2698e8;
+    --ink: #20233b;
+    --muted: #747991;
+    --background: #f7f8ff;
+    --surface: #ffffff;
+    --border: #e9eaf4;
+    --purple-light: #efedff;
+    --blue-light: #eaf5ff;
+    --green-light: #e9f8f1;
+    --orange-light: #fff3e7;
+    --shadow: 0 12px 35px rgba(39, 38, 91, 0.07);
+    --radius: 18px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--ink);
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+button {
+    font: inherit;
+}
+
+.container {
+    width: min(1180px, 92%);
+    margin: 0 auto;
+}
+
+.section {
+    padding: 75px 0;
+}
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    max-width: 650px;
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.pill {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 30px;
+    background: var(--purple-light);
+    color: var(--primary-dark);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--primary);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    transition: 0.25s ease;
+}
+
+.btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: white;
+    color: var(--primary);
+    border: 1px solid var(--border);
+}
+
+.btn-outline:hover {
+    background: var(--purple-light);
+    color: var(--primary-dark);
+}
+
+/* =========================
+   2. HEADER & NAVIGATION
+========================= */
+
+.site-header {
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-inner {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.55rem;
+    font-weight: 900;
+    color: var(--ink);
+    white-space: nowrap;
+}
+
+.logo-mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #7765ee, #319ee9);
+    color: white;
+    font-size: 1.3rem;
+}
+
+.logo span:last-child {
+    color: var(--primary);
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.main-nav a {
+    color: #5d6177;
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: color 0.2s;
+}
+
+.main-nav a:hover {
+    color: var(--primary);
+}
+
+.header-action {
+    white-space: nowrap;
+}
+
+/* =========================
+   3. HERO SECTION
+========================= */
+
+.hero {
+    padding: 75px 0 65px;
+    background:
+        radial-gradient(circle at 85% 15%, #e6e1ff 0, transparent 30%),
+        linear-gradient(120deg, #f8f7ff, #edf6ff);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem, 5vw, 4.2rem);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    margin: 18px 0;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero-description {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 580px;
+    margin-bottom: 28px;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    flex-wrap: wrap;
+}
+
+.hero-visual {
+    position: relative;
+}
+
+.hero-visual img {
+    width: 100%;
+    height: 370px;
+    object-fit: cover;
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+}
+
+.floating-card {
+    position: absolute;
+    bottom: 22px;
+    left: -25px;
+    background: white;
+    padding: 16px 20px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+.floating-card strong {
+    display: block;
+    font-size: 1.3rem;
+    color: var(--primary);
+}
+
+.floating-card small {
+    color: var(--muted);
+}
+
+/* =========================
+   4. STATISTICS
+========================= */
+
+.stats {
+    padding: 25px 0;
+    background: white;
+    border-bottom: 1px solid var(--border);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 10px;
+}
+
+.stat-item strong {
+    display: block;
+    font-size: 1.8rem;
+    color: var(--primary);
+}
+
+.stat-item span {
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+/* =========================
+   5. SUBJECT CATEGORIES
+========================= */
+
+.subject-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.subject-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    transition: 0.25s ease;
+}
+
+.subject-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+    border-color: #d3cdfc;
+}
+
+.subject-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+}
+
+.icon-purple { background: var(--purple-light); }
+.icon-blue { background: var(--blue-light); }
+.icon-green { background: var(--green-light); }
+.icon-orange { background: var(--orange-light); }
+
+.subject-card h3 {
+    font-size: 1.02rem;
+    margin-bottom: 6px;
+}
+
+.subject-card p {
+    font-size: 0.84rem;
+    color: var(--muted);
+    margin-bottom: 14px;
+}
+
+.subject-card a {
+    color: var(--primary);
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+/* =========================
+   6. FEATURED COURSES
+========================= */
+
+.featured-section {
+    background: #f0efff;
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.course-card {
+    overflow: hidden;
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: 0 5px 20px rgba(39, 38, 91, 0.04);
+    transition: 0.25s ease;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.course-card img {
+    width: 100%;
+    height: 185px;
+    object-fit: cover;
+}
+
+.course-content {
+    padding: 21px;
+}
+
+.course-content h3 {
+    margin: 12px 0 8px;
+}
+
+.course-content p {
+    color: var(--muted);
+    font-size: 0.88rem;
+    margin-bottom: 16px;
+}
+
+.course-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    border-top: 1px solid var(--border);
+    padding-top: 13px;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+/* =========================
+   7. LEARNING LIBRARY
+========================= */
+
+.library-layout {
+    display: grid;
+    grid-template-columns: 1fr 290px;
+    gap: 28px;
+    align-items: start;
+}
+
+.library-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.resource-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 20px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    transition: 0.2s ease;
+}
+
+.resource-card:hover {
+    border-color: #c9c1ff;
+    box-shadow: var(--shadow);
+}
+
+.resource-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: var(--purple-light);
+    border-radius: 13px;
+    font-size: 1.4rem;
+}
+
+.resource-card h3 {
+    font-size: 0.98rem;
+    margin-bottom: 5px;
+}
+
+.resource-card p {
+    color: var(--muted);
+    font-size: 0.82rem;
+    margin-bottom: 9px;
+}
+
+.resource-card a {
+    color: var(--primary);
+    font-size: 0.82rem;
+    font-weight: 800;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.sidebar-card {
+    background: white;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.sidebar-card h3 {
+    margin-bottom: 13px;
+    font-size: 1.05rem;
+}
+
+.sidebar-card ul {
+    list-style: none;
+}
+
+.sidebar-card li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.sidebar-card li:last-child {
+    border-bottom: 0;
+}
+
+.sidebar-card li a:hover {
+    color: var(--primary);
+}
+
+.tip-card {
+    background: linear-gradient(140deg, #6654d9, #399ee9);
+    color: white;
+}
+
+.tip-card p {
+    color: rgba(255,255,255,0.85);
+    font-size: 0.88rem;
+}
+
+/* =========================
+   8. OPEN EDUCATIONAL MEDIA
+========================= */
+
+.media-section {
+    background: white;
+}
+
+.media-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 25px;
+}
+
+.media-card {
+    background: var(--background);
+    border: 1px solid var(--border);
+    padding: 22px;
+    border-radius: var(--radius);
+}
+
+.media-card h3 {
+    margin-bottom: 8px;
+}
+
+.media-card p {
+    color: var(--muted);
+    font-size: 0.87rem;
+    margin-bottom: 15px;
+}
+
+.media-card video {
+    width: 100%;
+    border-radius: 12px;
+    background: #17172a;
+}
+
+.media-card audio {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.media-caption {
+    display: block;
+    color: var(--muted);
+    font-size: 0.78rem;
+    margin-top: 9px;
+}
+
+/* =========================
+   9. LEARNING IMAGE
+========================= */
+
+.learning-figure {
+    background: white;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.learning-figure img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.learning-figure figcaption {
+    color: var(--muted);
+    font-size: 0.82rem;
+    padding: 12px 3px 3px;
+}
+
+/* =========================
+   10. CALL TO ACTION
+========================= */
+
+.cta {
+    padding: 65px 0;
+}
+
+.cta-box {
+    background: linear-gradient(120deg, #6554d9, #399ee9);
+    color: white;
+    border-radius: 25px;
+    padding: 48px;
+    text-align: center;
+}
+
+.cta-box h2 {
+    font-size: clamp(1.7rem, 3vw, 2.5rem);
+    margin-bottom: 10px;
+}
+
+.cta-box p {
+    color: rgba(255,255,255,0.85);
+    max-width: 620px;
+    margin: 0 auto 23px;
+}
+
+.cta-box .btn {
+    background: white;
+    color: var(--primary);
+}
+
+/* =========================
+   11. FOOTER
+========================= */
+
+.site-footer {
+    background: #20233b;
+    color: white;
+    padding: 55px 0 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 35px;
+}
+
+.footer-brand p {
+    color: #b9bdd1;
+    font-size: 0.88rem;
+    max-width: 280px;
+    margin-top: 15px;
+}
+
+.footer-column h3 {
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+}
+
+.footer-column a {
+    display: block;
+    color: #b9bdd1;
+    font-size: 0.85rem;
+    margin: 10px 0;
+}
+
+.footer-column a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    border-top: 1px solid #393c54;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    color: #b9bdd1;
+    font-size: 0.8rem;
+}
+
+
+/* =========================
+   13. LOGIN & SIGNUP
+========================= */
+
+.auth-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+}
+
+.login-btn {
+    padding: 10px 18px;
+    color: var(--primary);
+    font-weight: 700;
+    border-radius: 9px;
+    transition: 0.2s;
+}
+
+.login-btn:hover {
+    background: var(--purple-light);
+}
+
+.signup-btn {
+    padding: 11px 20px;
+    color: white;
+    background: var(--primary);
+    border-radius: 9px;
+    font-weight: 700;
+    transition: 0.25s;
+}
+
+.signup-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+/* Authentication popup */
+
+.auth-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 25, 53, 0.65);
+    backdrop-filter: blur(7px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+}
+
+.auth-overlay:target {
+    opacity: 1;
+    visibility: visible;
+}
+
+.auth-box {
+    background: white;
+    width: 100%;
+    max-width: 440px;
+    padding: 38px;
+    border-radius: 22px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    position: relative;
+}
+
+.auth-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 25px;
+    color: var(--muted);
+}
+
+.auth-close:hover {
+    color: var(--primary);
+}
+
+.auth-logo {
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.auth-box h2 {
+    text-align: center;
+    margin-bottom: 5px;
+    font-size: 1.6rem;
+}
+
+.auth-subtitle {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.88rem;
+    margin-bottom: 25px;
+}
+
+.auth-group {
+    margin-bottom: 17px;
+}
+
+.auth-group label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.86rem;
+    margin-bottom: 7px;
+}
+
+.auth-group input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.92rem;
+    outline: none;
+    transition: 0.2s;
+}
+
+.auth-group input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--purple-light);
+}
+
+.auth-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.82rem;
+    margin: 15px 0 20px;
+}
+
+.auth-options a,
+.auth-switch a {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.auth-submit {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    background: linear-gradient(120deg, #6554d9, #399ee9);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.auth-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 0.87rem;
+    color: var(--muted);
+}
+
+.auth-terms {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin: 15px 0 20px;
+}
+
+.auth-terms input {
+    margin-top: 4px;
+    accent-color: var(--primary);
+}
+
+.auth-terms a {
+    color: var(--primary);
+}
+
+@media (max-width: 700px) {
+    .auth-buttons {
+        display: flex;
+        justify-content: center;
+    }
+
+    .auth-box {
+        padding: 30px 23px;
+    }
+}
+
+
+/* =========================
+   12. RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 950px) {
+    .main-nav {
+        gap: 13px;
+    }
+
+    .subject-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .library-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar-card {
+        flex: 1 1 250px;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .header-inner {
+        flex-direction: column;
+        justify-content: center;
+        padding: 16px 0;
+    }
+
+    .main-nav {
+        justify-content: center;
+    }
+
+    .header-action {
+        display: none;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-visual {
+        margin-left: 20px;
+    }
+
+    .hero-visual img {
+        height: 270px;
+    }
+
+    .floating-card {
+        left: -15px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .subject-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .course-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .media-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .library-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 55px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-nav {
+        gap: 12px;
+    }
+
+    .main-nav a {
+        font-size: 0.78rem;
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .subject-grid,
+    .course-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cta-box {
+        padding: 35px 22px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+
+/* =========================
+   LIQUID GLASS DESIGN
+   ========================= */
+
+:root {
+    color-scheme: light;
+    --background: #f4f5fc;
+    --surface: rgba(255, 255, 255, 0.68);
+    --ink: #20233b;
+    --muted: #747991;
+    --border: rgba(255, 255, 255, 0.78);
+    --glass-border: rgba(255, 255, 255, 0.72);
+    --glass-shadow: 0 12px 38px rgba(38, 43, 89, 0.10);
+    --glass-blur: 18px;
+}
+
+body {
+    background:
+        radial-gradient(circle at 8% 8%, rgba(141, 125, 255, 0.15), transparent 30%),
+        radial-gradient(circle at 92% 22%, rgba(77, 183, 255, 0.14), transparent 28%),
+        var(--background);
+    transition: background-color .3s ease, color .3s ease;
+}
+
+.site-header,
+.stats,
+.featured-section,
+.media-section {
+    background: rgba(255, 255, 255, 0.58);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+    backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+    border-color: var(--glass-border);
+}
+
+.site-header {
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: 0 8px 30px rgba(36, 42, 82, 0.06);
+}
+
+.subject-card,
+.course-card,
+.resource-card,
+.sidebar-card,
+.media-card,
+.learning-figure,
+.floating-card,
+.auth-box {
+    background: var(--surface);
+    border: 1px solid var(--glass-border);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(155%);
+    backdrop-filter: blur(var(--glass-blur)) saturate(155%);
+    box-shadow: var(--glass-shadow);
+}
+
+.subject-card,
+.course-card,
+.resource-card,
+.sidebar-card,
+.media-card,
+.learning-figure,
+.floating-card {
+    border-radius: 20px;
+}
+
+.hero {
+    background:
+        radial-gradient(circle at 82% 16%, rgba(157, 137, 255, .25), transparent 32%),
+        radial-gradient(circle at 10% 82%, rgba(78, 183, 255, .18), transparent 30%),
+        linear-gradient(120deg, rgba(248,247,255,.72), rgba(237,246,255,.72));
+}
+
+.featured-section {
+    background: rgba(226, 224, 255, .38);
+}
+
+.media-section {
+    background: rgba(255, 255, 255, .42);
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 700px) {
+    .header-controls {
+        justify-content: center;
+    }
+    .header-inner {
+        gap: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+
+
+/* =========================
+   EXTRA-TRANSPARENT LIQUID GLASS
+   ========================= */
+
+/* Let the colour and light behind each panel remain visible. */
+:root {
+    --surface: rgba(255, 255, 255, 0.30);
+    --glass-border: rgba(255, 255, 255, 0.58);
+    --glass-shadow: 0 18px 50px rgba(38, 43, 89, 0.09);
+    --glass-blur: 28px;
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 12% 12%, rgba(142, 118, 255, .26), transparent 34%),
+        radial-gradient(ellipse at 88% 28%, rgba(66, 185, 255, .22), transparent 32%),
+        radial-gradient(ellipse at 50% 88%, rgba(255, 166, 211, .15), transparent 36%),
+        #eef1ff;
+    background-attachment: fixed;
+}
+
+.site-header {
+    background: rgba(255, 255, 255, .34);
+    border-bottom: 1px solid rgba(255, 255, 255, .65);
+    box-shadow: 0 8px 32px rgba(47, 54, 105, .07);
+}
+
+.stats,
+.featured-section,
+.media-section {
+    background: rgba(255, 255, 255, .20);
+    border-color: rgba(255, 255, 255, .48);
+}
+
+.subject-card,
+.course-card,
+.resource-card,
+.sidebar-card,
+.media-card,
+.learning-figure,
+.floating-card,
+.auth-box {
+    background: rgba(255, 255, 255, .27);
+    border: 1px solid rgba(255, 255, 255, .64);
+    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    backdrop-filter: blur(28px) saturate(190%);
+    box-shadow:
+        0 14px 42px rgba(47, 54, 105, .075),
+        inset 0 1px 0 rgba(255, 255, 255, .78);
+}
+
+.subject-card,
+.resource-card,
+.sidebar-card,
+.media-card,
+.learning-figure {
+    position: relative;
+    overflow: hidden;
+}
+
+.subject-card::before,
+.resource-card::before,
+.sidebar-card::before,
+.media-card::before,
+.learning-figure::before,
+.floating-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, .38) 0%,
+        rgba(255, 255, 255, .08) 34%,
+        transparent 62%,
+        rgba(255, 255, 255, .12) 100%
+    );
+}
+
+.course-card {
+    background: rgba(255, 255, 255, .24);
+}
+
+.hero {
+    background:
+        radial-gradient(ellipse at 78% 18%, rgba(160, 137, 255, .32), transparent 36%),
+        radial-gradient(ellipse at 15% 80%, rgba(72, 191, 255, .25), transparent 34%),
+        linear-gradient(120deg, rgba(255,255,255,.25), rgba(225,235,255,.25));
+}
+
+.featured-section {
+    background: rgba(210, 207, 255, .20);
+}
+
+.media-section {
+    background: rgba(255, 255, 255, .16);
+}
+
+/* Keep text and controls above the decorative glass highlight. */
+.subject-card > *,
+.resource-card > *,
+.sidebar-card > *,
+.media-card > *,
+.learning-figure > * {
+    position: relative;
+    z-index: 1;
+}
+
+
+
+/* =========================
+   SKY BLUE + SOFT CREAM PALETTE
+   ========================= */
+:root {
+    --primary: #6aaed6;
+    --primary-dark: #397fa9;
+    --secondary: #8bc9e8;
+    --ink: #263b4b;
+    --muted: #71818a;
+    --background: #fff8eb;
+    --surface: rgba(255, 251, 241, .28);
+    --border: rgba(255, 255, 255, .62);
+    --blue-light: #e5f5fc;
+    --purple-light: #edf7fb;
+    --orange-light: #fff1dc;
+    --glass-border: rgba(255, 255, 255, .72);
+    --glass-shadow: 0 18px 50px rgba(74, 119, 145, .10);
+}
+
+body {
+    color: var(--ink);
+    background:
+        radial-gradient(ellipse at 10% 12%, rgba(170, 222, 245, .66), transparent 38%),
+        radial-gradient(ellipse at 88% 24%, rgba(255, 231, 190, .62), transparent 36%),
+        radial-gradient(ellipse at 52% 86%, rgba(202, 234, 246, .48), transparent 40%),
+        linear-gradient(135deg, #eaf7fc 0%, #fff8eb 52%, #f5fbfc 100%);
+    background-attachment: fixed;
+}
+
+.site-header {
+    background: rgba(250, 253, 250, .30);
+    border-color: rgba(255, 255, 255, .76);
+    box-shadow: 0 8px 32px rgba(76, 119, 140, .07);
+}
+
+.stats,
+.featured-section,
+.media-section {
+    background: rgba(255, 250, 238, .22);
+    border-color: rgba(255, 255, 255, .62);
+}
+
+.subject-card,
+.course-card,
+.resource-card,
+.sidebar-card,
+.media-card,
+.learning-figure,
+.floating-card,
+.auth-box {
+    background: linear-gradient(145deg, rgba(225, 245, 253, .31), rgba(255, 249, 235, .30));
+    border-color: rgba(255, 255, 255, .78);
+    box-shadow: 0 14px 42px rgba(74, 119, 145, .075), inset 0 1px 0 rgba(255, 255, 255, .86);
+}
+
+.course-card { background: rgba(231, 246, 251, .27); }
+
+.hero {
+    background:
+        radial-gradient(ellipse at 78% 18%, rgba(255, 229, 185, .54), transparent 37%),
+        radial-gradient(ellipse at 15% 80%, rgba(150, 216, 242, .45), transparent 36%),
+        linear-gradient(120deg, rgba(235, 248, 252, .28), rgba(255, 248, 232, .30));
+}
+
+.featured-section { background: rgba(218, 240, 248, .20); }
+.media-section { background: rgba(255, 248, 233, .18); }
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header class="site-header">
+    <div class="container header-inner">
+
+        <a href="#home" class="logo" aria-label="EduNest home">
+            <span class="logo-mark">E</span>
+            Edu<span>Nest</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#subjects">Subjects</a>
+            <a href="#courses">Courses</a>
+            <a href="#library">Library</a>
+            <a href="#media">Media</a>
+        </nav>
+
+        <div class="header-controls">
+<div class="auth-buttons">
+                <a href="#login" class="login-btn">Login</a>
+                <a href="#signup" class="signup-btn">Sign Up</a>
+            </div>
+        </div>
+
+    </div>
+</header>
+
+<!-- LOGIN POPUP -->
+<div class="auth-overlay" id="login">
+    <div class="auth-box">
+
+        <a href="#home" class="auth-close">&times;</a>
+
+        <div class="auth-logo">EduNest</div>
+
+        <h2>Welcome Back!</h2>
+        <p class="auth-subtitle">
+            Login to continue your learning journey.
+        </p>
+
+        <form>
+            <div class="auth-group">
+                <label for="login-email">Email Address</label>
+                <input
+                    type="email"
+                    id="login-email"
+                    placeholder="Enter your email"
+                    required>
+            </div>
+
+            <div class="auth-group">
+                <label for="login-password">Password</label>
+                <input
+                    type="password"
+                    id="login-password"
+                    placeholder="Enter your password"
+                    required>
+            </div>
+
+            <div class="auth-options">
+                <label>
+                    <input type="checkbox">
+                    Remember me
+                </label>
+
+                <a href="#signup">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="auth-submit">
+                Login to EduNest →
+            </button>
+        </form>
+
+        <p class="auth-switch">
+            Don't have an account?
+            <a href="#signup">Create Account</a>
+        </p>
+
+    </div>
+</div>
+
+
+<!-- SIGNUP POPUP -->
+<div class="auth-overlay" id="signup">
+    <div class="auth-box">
+
+        <a href="#home" class="auth-close">&times;</a>
+
+        <div class="auth-logo">EduNest</div>
+
+        <h2>Create Account</h2>
+        <p class="auth-subtitle">
+            Join EduNest and explore unlimited learning.
+        </p>
+
+        <form>
+            <div class="auth-group">
+                <label for="signup-name">Full Name</label>
+                <input
+                    type="text"
+                    id="signup-name"
+                    placeholder="Enter your full name"
+                    required>
+            </div>
+
+            <div class="auth-group">
+                <label for="signup-email">Email Address</label>
+                <input
+                    type="email"
+                    id="signup-email"
+                    placeholder="Enter your email"
+                    required>
+            </div>
+
+            <div class="auth-group">
+                <label for="signup-password">Create Password</label>
+                <input
+                    type="password"
+                    id="signup-password"
+                    placeholder="Create a password"
+                    minlength="8"
+                    required>
+            </div>
+
+            <div class="auth-group">
+                <label for="confirm-password">
+                    Confirm Password
+                </label>
+                <input
+                    type="password"
+                    id="confirm-password"
+                    placeholder="Confirm your password"
+                    minlength="8"
+                    required>
+            </div>
+
+            <label class="auth-terms">
+                <input type="checkbox" required>
+                <span>
+                    I agree to the Terms and Conditions
+                    and Privacy Policy.
+                </span>
+            </label>
+
+            <button type="submit" class="auth-submit">
+                Create My Account →
+            </button>
+        </form>
+
+        <p class="auth-switch">
+            Already have an account?
+            <a href="#login">Login</a>
+        </p>
+
+    </div>
+</div>
+
+
+<main>
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero" id="home">
+    <div class="container hero-grid">
+
+        <div>
+            <span class="pill">YOUR KNOWLEDGE STARTS HERE</span>
+
+            <h1>
+                One platform.<br>
+                <span>Unlimited learning.</span>
+            </h1>
+
+            <p class="hero-description">
+                Explore thousands of learning possibilities across science,
+                technology, business, arts, humanities and more.
+                Discover resources, develop skills and build your future
+                with EduNest.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#subjects" class="btn">Explore Subjects →</a>
+                <a href="#library" class="btn btn-outline">Browse Library</a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <img
+                src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=1000"
+                alt="Books arranged in a university library"
+            >
+
+            <div class="floating-card">
+                <strong>20+ Subjects</strong>
+                <small>Knowledge without boundaries</small>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- =========================
+     STATISTICS
+========================= -->
+
+<section class="stats" aria-label="Platform highlights">
+    <div class="container stats-grid">
+
+        <div class="stat-item">
+            <strong>20+</strong>
+            <span>Academic Subjects</span>
+        </div>
+
+        <div class="stat-item">
+            <strong>100+</strong>
+            <span>Learning Resources</span>
+        </div>
+
+        <div class="stat-item">
+            <strong>10+</strong>
+            <span>Resource Categories</span>
+        </div>
+
+        <div class="stat-item">
+            <strong>24/7</strong>
+            <span>Learn at Your Pace</span>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- =========================
+     SUBJECT DIRECTORY
+========================= -->
+
+<section class="section" id="subjects">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">DISCOVER YOUR INTEREST</div>
+            <h2>Explore the world of knowledge</h2>
+            <p>
+                From fundamental sciences to creative disciplines,
+                discover academic subjects and explore new areas of interest.
+            </p>
+        </div>
+
+        <div class="subject-grid">
+
+            <article class="subject-card">
+                <div class="subject-icon icon-purple">💻</div>
+                <h3>Computer Science</h3>
+                <p>Programming, AI, data science, cybersecurity and software engineering.</p>
+                <a href="#library">Explore resources →</a>
+            </article>
+
+            <article class="subject-card">
+                <div class="subject-icon icon-blue">📐</div>
+                <h3>Mathematics</h3>
+                <p>Algebra, calculus, statistics, geometry and applied mathematics.</p>
+                <a href="#library">Explore resources →</a>
+            </article>
+
+            <article class="subject-card">
+                <div class="subject-icon icon-green">⚛️</div>
+                <h3>Physics</h3>
+                <p>Mechanics, electricity, thermodynamics, optics and modern physics.</p>
+                <a href="#library">Explore resources →</a>
+            </article>
+
+            <article class="subject-card">
+                <div class="subject-icon icon-orange">🧪</div>
+                <h3>Chemistry</h3>
+                <p>Organic, inorganic, physical and analytical chemistry.</p>
+                <a href="#library">Explore resources →</a>
+            </article>
+
+            <article class="subject-card">
+                <div class="subject-icon icon-green">🧬</div>
+                <h3>Biology</h3>
+                <p>Genetics, microbiology, ecology, anatomy and biotechnology.</p>
+                <a href="#library">Explore resources →</a>
+            </article>
+
+            <article class="subject-card">
+                <div class="subject-icon icon-orange">🩺</div>
+                <h3>Medicine & Health</h3>
+                <p>Human health, medical sciences, nutrition and public health.</p>
+                <a href="#library">Explore resources →</a>
+            </article>
+
+            <article class="subject-card">
+                <div class="subject-icon icon-blue">⚙️</div>
+                <h3>Engineering</h3>
+                <p>Civil, mechanical, electrical and computer engineering.</p>
+                <a href="#library">Explore resources →</a>
+            </article>
+
+            <article class="subject-card">
+                <div class="subject-icon icon-purple">📊</div>
+                <h3>Business & Economics</h3>
+                <p>Management, entrepreneurship, marketing and economic theory.</p>
+                <a href="#library">Explore resources →</a>
+            </article>
+
+            <article class="subject-card">
+                <div class="subject-icon icon-green">💰</div>
+                <h3>Finance & Accounting</h3>
+                <p>Financial literacy, accounting, banking and investment principles.</p>
+                <a href="#library">Explore resources →</a>
+            </article>
+
+            <article class="subject-card">
+                <div class="subject-icon icon-orange">⚖️</div>
+                <h3>Law & Politics</h3>
+                <p>Legal studies, constitutional law, governance and international relations.</p>
+                <a href="#library">Explore resources →</a>
+            </article>
+
+            <article class="subject-card">
+                <div class="subject-icon icon-purple">🧠</div>
+                <h3>Psychology</h3>
+                <p>Human behaviour, cognition, social psychology and neuroscience.</p>
+                <a href="#library">Explore resources →</a>
+            </article>
+
+            <article class="subject-card">
+                <div class="subject-icon icon-blue">💭</div>
+                <h3>Philosophy</h3>
+                <p>Ethics, logic, metaphysics and the history of ideas.</p>
+                <a href="#library">Explore resources →</a>
+            </article>
+
+            <article class="subject-card">
+                <div class="subject-icon icon-orange">🏛️</div>
+                <h3>History</h3>
+                <p>World history, ancient civilizations and cultural heritage.</p>
+                <a href="#library">Explore resources →</a>
+            </article>
+
+            <article class="subject-card">
+                <div class="subject-icon icon-green">🌍</div>
+                <h3>Geography</h3>
+                <p>Physical geography, human geography, climate and GIS.</p>
+                <a href="#library">Explore resources →</a>
+            </article>
+
+            <article class="subject-card">
+                <div class="subject-icon icon-purple">📚</div>
+                <h3>Languages & Literature</h3>
+                <p>English, Nepali, linguistics, writing and world literature.</p>
+                <a href="#library">Explore resources →</a>
+            </article>
+
+            <article class="subject-card">
+                <div class="subject-icon icon-blue">🎨</div>
+                <h3>Arts & Design</h3>
+                <p>Graphic design, illustration, photography and visual arts.</p>
+                <a href="#library">Explore resources →</a>
+            </article>
+
+            <article class="subject-card">
+                <div class="subject-icon icon-orange">🎵</div>
+                <h3>Music</h3>
+                <p>Music theory, instruments, composition and music history.</p>
+                <a href="#library">Explore resources →</a>
+            </article>
+
+            <article class="subject-card">
+                <div class="subject-icon icon-green">🌱</div>
+                <h3>Agriculture</h3>
+                <p>Crop science, soil science, farming and agricultural technology.</p>
+                <a href="#library">Explore resources →</a>
+            </article>
+
+            <article class="subject-card">
+                <div class="subject-icon icon-blue">🌿</div>
+                <h3>Environment</h3>
+                <p>Climate change, sustainability, conservation and ecology.</p>
+                <a href="#library">Explore resources →</a>
+            </article>
+
+            <article class="subject-card">
+                <div class="subject-icon icon-purple">🎓</div>
+                <h3>Education</h3>
+                <p>Teaching methods, educational psychology and learning theory.</p>
+                <a href="#library">Explore resources →</a>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- =========================
+     FEATURED LEARNING
+========================= -->
+
+<section class="section featured-section" id="courses">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">START LEARNING</div>
+            <h2>Featured learning pathways</h2>
+            <p>
+                Start with these popular learning areas and continue
+                exploring topics that interest you.
+            </p>
+        </div>
+
+        <div class="course-grid">
+
+            <article class="course-card">
+                <img
+                    src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=800"
+                    alt="Computer programming code on a computer screen"
+                >
+                <div class="course-content">
+                    <span class="pill">TECHNOLOGY</span>
+                    <h3>Introduction to Programming</h3>
+                    <p>
+                        Understand programming fundamentals, algorithms,
+                        problem-solving and coding concepts.
+                    </p>
+                    <div class="course-meta">
+                        <span>Beginner friendly</span>
+                        <span>Computer Science</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="course-card">
+                <img
+                    src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=800"
+                    alt="Mathematical equations on a board"
+                >
+                <div class="course-content">
+                    <span class="pill">SCIENCE</span>
+                    <h3>Mathematics & Problem Solving</h3>
+                    <p>
+                        Build confidence in mathematical thinking,
+                        calculations and analytical reasoning.
+                    </p>
+                    <div class="course-meta">
+                        <span>All levels</span>
+                        <span>Mathematics</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="course-card">
+                <img
+                    src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=800"
+                    alt="Student reading and studying from books"
+                >
+                <div class="course-content">
+                    <span class="pill">ACADEMIC SKILLS</span>
+                    <h3>Research & Academic Writing</h3>
+                    <p>
+                        Learn how to research, organize information,
+                        reference sources and write academic work.
+                    </p>
+                    <div class="course-meta">
+                        <span>Intermediate</span>
+                        <span>Study Skills</span>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- =========================
+     DIGITAL LIBRARY
+========================= -->
+
+<section class="section" id="library">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">THE EDUNEST LIBRARY</div>
+            <h2>Your digital learning collection</h2>
+            <p>
+                Discover different types of academic materials
+                and access trusted external learning platforms.
+            </p>
+        </div>
+
+        <div class="library-layout">
+
+            <div class="library-grid">
+
+                <article class="resource-card">
+                    <div class="resource-icon">📖</div>
+                    <div>
+                        <h3>Digital Books & Textbooks</h3>
+                        <p>Find open textbooks and academic books across disciplines.</p>
+                        <a href="https://openstax.org/" target="_blank" rel="noopener">Explore OpenStax →</a>
+                    </div>
+                </article>
+
+                <article class="resource-card">
+                    <div class="resource-icon">📝</div>
+                    <div>
+                        <h3>Lecture Notes & Study Guides</h3>
+                        <p>Review course materials, explanations and structured notes.</p>
+                        <a href="https://www.khanacademy.org/" target="_blank" rel="noopener">Explore Khan Academy →</a>
+                    </div>
+                </article>
+
+                <article class="resource-card">
+                    <div class="resource-icon">🔬</div>
+                    <div>
+                        <h3>Research Papers & Journals</h3>
+                        <p>Explore scholarly articles and academic research.</p>
+                        <a href="https://scholar.google.com/" target="_blank" rel="noopener">Google Scholar →</a>
+                    </div>
+                </article>
+
+                <article class="resource-card">
+                    <div class="resource-icon">🎥</div>
+                    <div>
+                        <h3>Video Lessons & Tutorials</h3>
+                        <p>Learn through visual explanations and guided lessons.</p>
+                        <a href="https://www.youtube.com/education" target="_blank" rel="noopener">Explore video learning →</a>
+                    </div>
+                </article>
+
+                <article class="resource-card">
+                    <div class="resource-icon">🎧</div>
+                    <div>
+                        <h3>Podcasts & Audio Lessons</h3>
+                        <p>Listen to educational discussions and audio resources.</p>
+                        <a href="https://www.bbc.co.uk/sounds" target="_blank" rel="noopener">Explore BBC Sounds →</a>
+                    </div>
+                </article>
+
+                <article class="resource-card">
+                    <div class="resource-icon">✍️</div>
+                    <div>
+                        <h3>Practice & Quizzes</h3>
+                        <p>Strengthen your knowledge through exercises and practice.</p>
+                        <a href="https://www.w3schools.com/" target="_blank" rel="noopener">Explore W3Schools →</a>
+                    </div>
+                </article>
+
+                <article class="resource-card">
+                    <div class="resource-icon">🧰</div>
+                    <div>
+                        <h3>Projects & Lab Activities</h3>
+                        <p>Apply concepts through practical projects and experiments.</p>
+                        <a href="https://github.com/education" target="_blank" rel="noopener">GitHub Education →</a>
+                    </div>
+                </article>
+
+                <article class="resource-card">
+                    <div class="resource-icon">🌐</div>
+                    <div>
+                        <h3>Open Educational Resources</h3>
+                        <p>Access freely available learning and teaching materials.</p>
+                        <a href="https://www.oercommons.org/" target="_blank" rel="noopener">Explore OER Commons →</a>
+                    </div>
+                </article>
+
+                <article class="resource-card">
+                    <div class="resource-icon">🎓</div>
+                    <div>
+                        <h3>University Courses</h3>
+                        <p>Explore online courses from universities and institutions.</p>
+                        <a href="https://www.edx.org/" target="_blank" rel="noopener">Explore edX →</a>
+                    </div>
+                </article>
+
+                <article class="resource-card">
+                    <div class="resource-icon">📊</div>
+                    <div>
+                        <h3>Data & Reference Tools</h3>
+                        <p>Find useful datasets, encyclopedias and reference material.</p>
+                        <a href="https://www.britannica.com/" target="_blank" rel="noopener">Explore Britannica →</a>
+                    </div>
+                </article>
+
+            </div>
+
+
+            <!-- ASIDE: SECONDARY CONTENT -->
+
+            <aside class="sidebar">
+
+                <section class="sidebar-card">
+                    <h3>📢 Latest Announcements</h3>
+                    <ul>
+                        <li>Explore the expanded academic subject directory.</li>
+                        <li>Discover free educational resources.</li>
+                        <li>Build a consistent daily study routine.</li>
+                        <li>Explore research and open textbooks.</li>
+                    </ul>
+                </section>
+
+                <section class="sidebar-card">
+                    <h3>⚡ Quick Links</h3>
+                    <ul>
+                        <li><a href="https://www.coursera.org/" target="_blank" rel="noopener">Online Courses</a></li>
+                        <li><a href="https://www.khanacademy.org/" target="_blank" rel="noopener">Free Lessons</a></li>
+                        <li><a href="https://scholar.google.com/" target="_blank" rel="noopener">Research Search</a></li>
+                        <li><a href="https://openstax.org/" target="_blank" rel="noopener">Open Textbooks</a></li>
+                    </ul>
+                </section>
+
+                <section class="sidebar-card tip-card">
+                    <h3>💡 Study Tip</h3>
+                    <p>
+                        Try active recall: close your notes and explain
+                        what you have learned in your own words.
+                        Revisiting information regularly can improve retention.
+                    </p>
+                </section>
+
+            </aside>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- =========================
+     MULTIMEDIA LEARNING
+========================= -->
+
+<section class="section media-section" id="media">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">LEARN DIFFERENTLY</div>
+            <h2>Learning through multimedia</h2>
+            <p>
+                Combine reading, listening and watching to make
+                your learning experience more engaging.
+            </p>
+        </div>
+
+        <div class="media-grid">
+
+            <article class="media-card">
+                <h3>🎬 Educational Video</h3>
+
+                <video controls preload="metadata">
+                    <source src="video.mp4" type="video/mp4">
+                    Your browser does not support HTML5 video.
+                </video>
+
+                <span class="media-caption">
+                    Sample demonstration video
+                </span>
+            </article>
+
+            <article class="media-card">
+                <h3>🎧 Audio Learning</h3>
+                <p>
+                    Example of an HTML5 audio player.
+                    Use audio lessons, lectures or educational podcasts.
+                </p>
+
+                <audio controls preload="metadata">
+                    <source src="music.mp3" 
+                    type="audio/mpeg">
+                    Your browser does not support HTML5 audio.
+                </audio>
+
+                <span class="media-caption">
+                    Sample audio demonstration — replace with an educational recording.
+                </span>
+
+                <hr style="border:0; border-top:1px solid var(--border); margin:25px 0;">
+
+                <h3>📚 The Power of Learning</h3>
+                <p>
+                    Learning is a continuous journey. Explore new ideas,
+                    question what you know and keep developing your skills.
+                </p>
+
+                <a href="#subjects" class="btn">Discover Subjects →</a>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- =========================
+     LEARNING ENVIRONMENT
+========================= -->
+
+<section class="section">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">A SPACE FOR EVERY LEARNER</div>
+            <h2>Make knowledge part of your everyday life</h2>
+            <p>
+                EduNest brings different learning disciplines and
+                resources together in one accessible place.
+            </p>
+        </div>
+
+        <figure class="learning-figure">
+            <img
+                src="photo.jpg"
+                alt="University students collaborating and learning together"
+            >
+            <figcaption>
+                Learning grows through curiosity, collaboration,
+                research and the sharing of knowledge.
+            </figcaption>
+        </figure>
+
+    </div>
+</section>
+
+
+<!-- =========================
+     CALL TO ACTION
+========================= -->
+
+<section class="cta">
+    <div class="container">
+
+        <div class="cta-box">
+            <h2>Your next discovery starts today.</h2>
+            <p>
+                Explore new subjects, find useful learning materials
+                and take another step towards your academic goals.
+            </p>
+            <a href="#subjects" class="btn">Start Exploring →</a>
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer class="site-footer">
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+                <a href="#home" class="logo" style="color:white;">
+                    <span class="logo-mark">E</span>
+                    Edu<span>Nest</span>
+                </a>
+
+                <p>
+                    A space for curious minds. Explore subjects,
+                    discover resources and make learning accessible
+                    to everyone.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Explore</h3>
+                <a href="#subjects">All Subjects</a>
+                <a href="#courses">Featured Learning</a>
+                <a href="#library">Digital Library</a>
+                <a href="#media">Multimedia</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Popular Subjects</h3>
+                <a href="#subjects">Computer Science</a>
+                <a href="#subjects">Mathematics</a>
+                <a href="#subjects">Science</a>
+                <a href="#subjects">Business</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Learning Resources</h3>
+                <a href="https://openstax.org/" target="_blank" rel="noopener">Open Textbooks</a>
+                <a href="https://scholar.google.com/" target="_blank" rel="noopener">Research Papers</a>
+                <a href="https://www.edx.org/" target="_blank" rel="noopener">Online Courses</a>
+                <a href="https://www.oercommons.org/" target="_blank" rel="noopener">Open Resources</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 EduNest. All rights reserved.</span>
+            <span>Explore. Learn. Grow.</span>
+        </div>
+
+    </div>
+</footer>
+
+</body>
+</html>
